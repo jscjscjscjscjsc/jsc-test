@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>解忧杂货铺 · Vibe Coding 助手</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .loading-dots::after {
+            content: '';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+        
+        @keyframes dots {
+            0%, 20% { content: ''; }
+            40% { content: '.'; }
+            60% { content: '..'; }
+            80%, 100% { content: '...'; }
+        }
+        
+        .output-content h1 { font-size: 1.5rem; font-weight: 700; margin: 1rem 0 0.5rem; color: #1f2937; }
+        .output-content h2 { font-size: 1.25rem; font-weight: 600; margin: 0.875rem 0 0.5rem; color: #374151; }
+        .output-content h3 { font-size: 1.125rem; font-weight: 600; margin: 0.75rem 0 0.375rem; color: #4b5563; }
+        .output-content p { margin: 0.5rem 0; line-height: 1.7; color: #4b5563; }
+        .output-content ul, .output-content ol { margin: 0.5rem 0; padding-left: 1.5rem; }
+        .output-content li { margin: 0.25rem 0; line-height: 1.6; color: #4b5563; }
+        .output-content code { background: #f3f4f6; padding: 0.125rem 0.375rem; border-radius: 0.25rem; font-size: 0.875em; color: #7c3aed; }
+        .output-content pre { background: #1f2937; color: #e5e7eb; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; margin: 0.75rem 0; }
+        .output-content pre code { background: transparent; color: inherit; padding: 0; }
+        .output-content blockquote { border-left: 4px solid #7c3aed; padding-left: 1rem; margin: 0.75rem 0; color: #6b7280; font-style: italic; }
+        .output-content a { color: #7c3aed; text-decoration: underline; }
+        .output-content strong { color: #1f2937; font-weight: 600; }
+        
+        .toast {
+            animation: slideIn 0.3s ease, fadeOut 0.3s ease 2s forwards;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes fadeOut {
+            to { opacity: 0; transform: translateY(20px); }
+        }
+        
+        .copy-btn {
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        
+        .card-hover:hover .copy-btn {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div id="toast-container" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50"></div>
+    
+    <header class="gradient-bg text-white py-8 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex items-center justify-between flex-wrap gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="text-4xl">🏪</div>
+                    <div>
+                        <h1 class="text-2xl md:text-3xl font-bold">解忧杂货铺</h1>
+                        <p class="text-purple-100 text-sm mt-1">Vibe Coding 智能规划助手 — 让 AI 写代码不迷路</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <input type="password" id="api-key" placeholder="DeepSeek API Key" 
+                           class="px-4 py-2 rounded-lg bg-white/20 backdrop-blur text-white placeholder-white/60 border border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50 w-64 text-sm"
+                           value="sk-309a0d7e9076475aa42709662d52b3bc">
+                    <button onclick="saveApiKey()" class="px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg text-sm transition-colors">保存</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        <div class="bg-white rounded-2xl shadow-md p-6 mb-8">
+            <div class="flex items-center gap-2 mb-3">
+                <span class="text-xl">📝</span>
+                <label class="font-semibold text-gray-700">用户需求（原封不动粘贴）</label>
+            </div>
+            <textarea id="user-input" rows="5" 
+                placeholder="把用户跟你说的话原封不动贴在这里...
+
+示例：帮我做一个待办清单App，支持添加、删除、标记完成，数据存在本地localStorage，要好看的毛玻璃风格"
+                class="w-full p-4 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none text-gray-700 leading-relaxed"></textarea>
+            <div class="flex items-center justify-between mt-4 flex-wrap gap-4">
+                <div class="flex items-center gap-4">
+                    <label class="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
+                        <input type="checkbox" id="enable-search" checked class="w-4 h-4 text-purple-600 rounded focus:ring-purple-500">
+                        <span>🔍 联网增强（搜索GitHub/最新文档）</span>
+                    </label>
+                    <select id="model-select" class="text-sm border border-gray-200 rounded-lg px-3 py-1.5 text-gray-600 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        <option value="deepseek-chat">DeepSeek V3</option>
+                        <option value="deepseek-reasoner">DeepSeek R1</option>
+                    </select>
+                </div>
+                <button id="generate-btn" onclick="generatePlan()" 
+                    class="px-8 py-3 gradient-bg text-white font-semibold rounded-xl hover:opacity-90 transition-all shadow-lg hover:shadow-xl flex items-center gap-2">
+                    <span>🚀 生成执行路线</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="loading-area" class="hidden">
+            <div class="bg-white rounded-2xl shadow-md p-8 text-center">
+                <div class="inline-block w-12 h-12 border-4 border-purple-200 border-t-purple-600 rounded-full animate-spin mb-4"></div>
+                <p class="text-gray-600">AI 正在为你规划 Vibe Coding 路线<span class="loading-dots"></span></p>
+                <p class="text-gray-400 text-sm mt-2" id="loading-step">分析需求中...</p>
+            </div>
+        </div>
+
+        <div id="results-area" class="hidden space-y-6">
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-2xl shadow-md p-6 card-hover relative" id="card-1">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center text-xl">🗺️</div>
+                            <h2 class="text-lg font-bold text-gray-800">Vibe Coding 执行路线</h2>
+                        </div>
+                        <button onclick="copySection(1)" class="copy-btn p-2 hover:bg-gray-100 rounded-lg text-gray-500" title="复制">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        </button>
+                    </div>
+                    <div id="output-1" class="output-content text-sm"></div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-md p-6 card-hover relative" id="card-2">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center text-xl">🧰</div>
+                            <h2 class="text-lg font-bold text-gray-800">推荐 Skill/MCP 清单</h2>
+                        </div>
+                        <button onclick="copySection(2)" class="copy-btn p-2 hover:bg-gray-100 rounded-lg text-gray-500" title="复制">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        </button>
+                    </div>
+                    <div id="output-2" class="output-content text-sm"></div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-md p-6 card-hover relative" id="card-3">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-orange-100 rounded-xl flex items-center justify-center text-xl">📦</div>
+                            <h2 class="text-lg font-bold text-gray-800">开源项目参考</h2>
+                        </div>
+                        <button onclick="copySection(3)" class="copy-btn p-2 hover:bg-gray-100 rounded-lg text-gray-500" title="复制">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        </button>
+                    </div>
+                    <div id="output-3" class="output-content text-sm"></div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-md p-6 card-hover relative" id="card-4">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-red-100 rounded-xl flex items-center justify-center text-xl">⚠️</div>
+                            <h2 class="text-lg font-bold text-gray-800">风险提示 & 避坑指南</h2>
+                        </div>
+                        <button onclick="copySection(4)" class="copy-btn p-2 hover:bg-gray-100 rounded-lg text-gray-500" title="复制">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        </button>
+                    </div>
+                    <div id="output-4" class="output-content text-sm"></div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-md p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center text-xl">📋</div>
+                        <h2 class="text-lg font-bold text-gray-800">完整报告（一键复制全部）</h2>
+                    </div>
+                    <button onclick="copyAll()" class="px-4 py-2 bg-purple-100 hover:bg-purple-200 text-purple-700 rounded-lg text-sm font-medium transition-colors flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        复制全部
+                    </button>
+                </div>
+                <div id="output-all" class="output-content text-sm bg-gray-50 p-4 rounded-xl max-h-96 overflow-y-auto"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-8 text-gray-400 text-sm">
+        <p>🏪 解忧杂货铺 · 专治 Vibe Coding 各种不服 · 用 AI 规划 AI 写代码</p>
+    </footer>
+
+    <script>
+        const SYSTEM_PROMPT = `你是一位资深的 Vibe Coding 教练，擅长帮开发者规划如何与 AI 智能体（Claude Code、Codex、Trae、Cursor 等）高效协作开发项目。
+
+用户会给你一段原始需求描述，请你基于此输出四个部分的结构化内容，输出格式严格为 Markdown，四个部分用 "---SECTION_X---" 标记分隔（X为1-4），不要输出多余内容。
+
+===== 输出结构 =====
+
+---SECTION_1---
+## 🗺️ Vibe Coding 执行路线
+
+按照以下5个阶段，每个阶段给出：阶段目标、关键操作指引、**直接复制发给AI的标准话术**（话术必须具体、可执行，能限制AI不乱写）。
+
+### 阶段1：需求澄清
+- 目标：把模糊需求变成可落地的规格
+- 话术：给我一段精准的prompt，开头要求"不要开始写代码，先回答以下问题"，列出3-5个关键澄清问题
+
+### 阶段2：架构文档
+- 目标：先出设计再写代码，避免AI瞎搞
+- 话术：给我一段prompt，要求AI输出技术选型、目录结构、数据模型、核心组件拆分，明确说"架构文档确认前不要写任何代码"
+
+### 阶段3：目录规划
+- 目标：先搭好项目骨架再填肉
+- 话术：给我一段prompt，要求AI"只创建目录结构和空文件，不要写业务逻辑"，并列出要创建的文件清单
+
+### 阶段4：增量编码
+- 目标：一个模块一个模块来，每步可验证
+- 话术：给我一段增量开发prompt模板，强调"每次只实现一个功能点，完成后等待我确认再继续"，并给出编码顺序建议
+
+### 阶段5：自测迭代
+- 目标：写完就测，不留坑
+- 话术：给我一段prompt，要求AI"写完后先自己检查、跑测试、列出自测清单，不要直接说完成了"
+
+---SECTION_2---
+## 🧰 推荐 Skill/MCP 清单
+
+针对这个项目类型，推荐适配 Claude Code / Codex / Trae / Cursor 等生态的工具：
+
+### 必备 Skills
+列出3-5个最相关的Skill/插件，格式：**名称** — 用途说明 + 为什么这个项目需要
+
+### 推荐 MCP 服务
+列出3-5个MCP服务，格式：**服务名** — 提供什么能力 + 在这个项目里怎么用
+
+### AI 工具配置建议
+- 推荐用哪个模型（Claude 3.5 Sonnet/GPT-4o/DeepSeek-Coder等）
+- Context窗口建议
+- 需要开启什么能力（联网、代码解释器等）
+
+---SECTION_3---
+## 📦 开源项目参考
+
+请搜索并推荐3-5个 GitHub 上高Star、成熟的同类项目，格式：
+
+- **[owner/repo](https://github.com/owner/repo)** ⭐Star数
+  - 技术栈：xxx
+  - 借鉴点：哪些目录结构、组件写法、架构模式值得参考
+  - 注意：不要推荐太重量级的框架，优先推荐可以直接抄结构的中小型项目
+
+如果联网搜索不可用，请基于你的知识给出最接近的真实项目（必须是真实存在的GitHub仓库）。
+
+---SECTION_4---
+## ⚠️ 风险提示 & 避坑指南
+
+### Vibe Coding 常见踩坑点
+列出这个类型项目最容易翻车的5-8个点，比如：
+- AI 会过度工程化，引入不必要的依赖
+- 不打招呼就重构已有代码
+- 上下文窗口溢出后开始胡写
+- 样式不统一，各组件风格割裂
+- ...（针对项目类型补充更多）
+
+### 上下文管理策略
+给出具体的上下文管理技巧：
+- 多少个文件之后要新开会话
+- 如何用 .cursorrules / CLAUDE.md 固化规范
+- 关键文件要常驻上下文
+- 什么时候要让AI先总结再继续
+
+### 验收 Checklist
+列出5-8条交付前必须检查的项
+
+===== 重要要求 =====
+1. 所有话术必须是中文，直接可用，复制粘贴就能发给AI
+2. 话术要具体、有约束力，明确告诉AI"不要做什么"
+3. 开源项目必须真实存在，不要编造仓库名
+4. 风险提示要贴合这类项目的实际痛点，不要说空话
+5. 输出格式严格遵守 ---SECTION_X--- 分隔，四个部分顺序固定`;
+
+        let apiKey = localStorage.getItem('deepseek_api_key') || 'sk-309a0d7e9076475aa42709662d52b3bc';
+        document.getElementById('api-key').value = apiKey;
+
+        function saveApiKey() {
+            apiKey = document.getElementById('api-key').value.trim();
+            localStorage.setItem('deepseek_api_key', apiKey);
+            showToast('API Key 已保存 ✓', 'success');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-green-500' : type === 'error' ? 'bg-red-500' : 'bg-gray-800';
+            toast.className = `toast ${bgColor} text-white px-6 py-3 rounded-lg shadow-lg mb-2`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 2500);
+        }
+
+        function updateLoadingStep(text) {
+            document.getElementById('loading-step').textContent = text;
+        }
+
+        async function generatePlan() {
+            const userInput = document.getElementById('user-input').value.trim();
+            if (!userInput) {
+                showToast('请先输入用户需求', 'error');
+                return;
+            }
+
+            const model = document.getElementById('model-select').value;
+            const enableSearch = document.getElementById('enable-search').checked;
+            const btn = document.getElementById('generate-btn');
+            const loadingArea = document.getElementById('loading-area');
+            const resultsArea = document.getElementById('results-area');
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="inline-block w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span> 生成中...';
+            loadingArea.classList.remove('hidden');
+            resultsArea.classList.add('hidden');
+
+            try {
+                let searchContext = '';
+                if (enableSearch) {
+                    updateLoadingStep('联网搜索相关开源项目和最佳实践...');
+                    searchContext = await performWebSearch(userInput);
+                }
+
+                updateLoadingStep('AI 规划执行路线中...');
+                
+                const messages = [
+                    { role: 'system', content: SYSTEM_PROMPT },
+                ];
+                
+                if (searchContext) {
+                    messages.push({
+                        role: 'system',
+                        content: `【联网搜索参考资料】\n以下是搜索到的相关信息，请参考这些内容给出更精准的推荐：\n\n${searchContext}\n\n【注意】推荐GitHub项目时优先使用搜索结果中真实存在的仓库。`
+                    });
+                }
+                
+                messages.push({ role: 'user', content: userInput });
+
+                const response = await fetch('https://api.deepseek.com/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${apiKey}`
+                    },
+                    body: JSON.stringify({
+                        model: model,
+                        messages: messages,
+                        temperature: 0.7,
+                        max_tokens: 8000,
+                        stream: false
+                    })
+                });
+
+                if (!response.ok) {
+                    const errData = await response.json().catch(() => ({}));
+                    throw new Error(errData.error?.message || `API请求失败: ${response.status}`);
+                }
+
+                const data = await response.json();
+                const content = data.choices[0].message.content;
+                
+                updateLoadingStep('解析结果中...');
+                parseAndDisplay(content);
+                
+                loadingArea.classList.add('hidden');
+                resultsArea.classList.remove('hidden');
+                showToast('生成完成 🎉', 'success');
+
+            } catch (error) {
+                console.error(error);
+                showToast(`生成失败: ${error.message}`, 'error');
+                loadingArea.classList.add('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<span>🚀 生成执行路线</span>';
+            }
+        }
+
+        async function performWebSearch(query) {
+            const searchQueries = [
+                `${query} github open source project stars`,
+                `vibe coding best practices ${query.includes('app') || query.includes('web') ? 'web' : query.includes('小程序') ? 'miniprogram' : ''}`,
+                `${query.split('').slice(0, 20).join('')} 技术栈 架构 开源`
+            ];
+            
+            let results = '';
+            
+            try {
+                const searchUrl = `https://api.duckduckgo.com/?q=${encodeURIComponent(searchQueries[0])}&format=json&no_html=1&skip_disambig=1`;
+                const resp = await fetch(searchUrl);
+                if (resp.ok) {
+                    const data = await resp.json();
+                    if (data.AbstractText) results += data.AbstractText + '\n\n';
+                    if (data.RelatedTopics) {
+                        data.RelatedTopics.slice(0, 5).forEach(t => {
+                            if (t.Text) results += `- ${t.Text}\n`;
+                        });
+                    }
+                }
+            } catch (e) {
+                console.log('搜索遇到问题，使用内置知识库');
+            }
+            
+            return results;
+        }
+
+        function parseAndDisplay(content) {
+            const sections = content.split(/---SECTION_(\d)---/);
+            const outputs = { 1: '', 2: '', 3: '', 4: '' };
+            
+            for (let i = 1; i < sections.length; i += 2) {
+                const num = parseInt(sections[i]);
+                const text = sections[i + 1]?.trim() || '';
+                if (outputs.hasOwnProperty(num)) {
+                    outputs[num] = text;
+                }
+            }
+
+            for (let i = 1; i <= 4; i++) {
+                if (outputs[i]) {
+                    document.getElementById(`output-${i}`).innerHTML = marked.parse(outputs[i]);
+                } else {
+                    document.getElementById(`output-${i}`).innerHTML = '<p class="text-gray-400">解析出错，请重试</p>';
+                }
+            }
+
+            const allContent = `# 🏪 解忧杂货铺 · Vibe Coding 规划报告\n\n## 用户需求\n${document.getElementById('user-input').value}\n\n---\n\n${outputs[1]}\n\n---\n\n${outputs[2]}\n\n---\n\n${outputs[3]}\n\n---\n\n${outputs[4]}`;
+            document.getElementById('output-all').innerHTML = marked.parse(allContent);
+            window._allContent = allContent;
+            window._sectionContents = outputs;
+        }
+
+        function copySection(num) {
+            const content = window._sectionContents?.[num];
+            if (content) {
+                navigator.clipboard.writeText(content);
+                showToast('已复制到剪贴板 ✓', 'success');
+            }
+        }
+
+        function copyAll() {
+            if (window._allContent) {
+                navigator.clipboard.writeText(window._allContent);
+                showToast('完整报告已复制 ✓', 'success');
+            }
+        }
+
+        document.getElementById('user-input').addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                generatePlan();
+            }
+        });
+    </script>
+</body>
+</html>
