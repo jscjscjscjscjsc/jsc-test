@@ -72,6 +72,243 @@
         .card-hover:hover .copy-btn {
             opacity: 1;
         }
+
+        /* ===== Tab 导航 ===== */
+        .tab-btn {
+            padding: 0.5rem 1.25rem;
+            border-radius: 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+        .tab-btn.active {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.3);
+            backdrop-filter: blur(8px);
+        }
+        .tab-btn:not(.active) {
+            color: rgba(255,255,255,0.7);
+        }
+        .tab-btn:not(.active):hover {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+
+        /* ===== 展品集氛围 ===== */
+        .gallery-bg {
+            background: linear-gradient(160deg, #0f0c29 0%, #1a1040 30%, #24243e 60%, #0f0c29 100%);
+            min-height: calc(100vh - 180px);
+            position: relative;
+            overflow: hidden;
+        }
+        .gallery-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 20% 20%, rgba(102,126,234,0.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 80%, rgba(118,75,162,0.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at 50% 50%, rgba(139,92,246,0.04) 0%, transparent 70%);
+            animation: ambientDrift 20s ease-in-out infinite;
+        }
+        @keyframes ambientDrift {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(2%, -1%) rotate(1deg); }
+            66% { transform: translate(-1%, 2%) rotate(-1deg); }
+        }
+
+        /* ===== 展品卡片 ===== */
+        .exhibit-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 1.25rem;
+            backdrop-filter: blur(12px);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .exhibit-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 1.25rem;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(102,126,234,0.3), rgba(118,75,162,0.1), transparent, rgba(139,92,246,0.2));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+        .exhibit-card:hover::before {
+            opacity: 1;
+        }
+        .exhibit-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(139,92,246,0.3);
+            box-shadow: 0 24px 48px rgba(0,0,0,0.3), 0 0 80px rgba(139,92,246,0.08);
+            background: rgba(255,255,255,0.06);
+        }
+
+        /* ===== 分类标签 ===== */
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.2rem 0.6rem;
+            border-radius: 9999px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+            background: rgba(255,255,255,0.04);
+            transition: all 0.2s;
+        }
+        .tag:hover {
+            border-color: rgba(139,92,246,0.4);
+            color: rgba(255,255,255,0.85);
+        }
+
+        /* ===== 分析按钮 ===== */
+        .analyze-btn {
+            background: linear-gradient(135deg, rgba(102,126,234,0.2), rgba(139,92,246,0.2));
+            border: 1px solid rgba(139,92,246,0.3);
+            color: rgba(255,255,255,0.85);
+            padding: 0.5rem 1rem;
+            border-radius: 0.75rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .analyze-btn:hover {
+            background: linear-gradient(135deg, rgba(102,126,234,0.35), rgba(139,92,246,0.35));
+            border-color: rgba(139,92,246,0.5);
+            box-shadow: 0 0 20px rgba(139,92,246,0.15);
+            transform: translateY(-1px);
+        }
+        .analyze-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ===== GitHub 直达链接 ===== */
+        .github-link {
+            color: rgba(255,255,255,0.5);
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.8rem;
+        }
+        .github-link:hover {
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* ===== Modal 弹窗 ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background: linear-gradient(160deg, #1a1040 0%, #1e1535 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 1.5rem;
+            max-width: 720px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            transform: translateY(30px) scale(0.95);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 120px rgba(139,92,246,0.1);
+        }
+        .modal-overlay.active .modal-content {
+            transform: translateY(0) scale(1);
+        }
+
+        /* ===== 展品卡片内部 markdown ===== */
+        .analysis-content h1 { font-size: 1.3rem; font-weight: 700; margin: 1rem 0 0.5rem; color: #e0e0ff; }
+        .analysis-content h2 { font-size: 1.1rem; font-weight: 600; margin: 0.875rem 0 0.5rem; color: #c4b5fd; }
+        .analysis-content h3 { font-size: 1rem; font-weight: 600; margin: 0.75rem 0 0.375rem; color: #a78bfa; }
+        .analysis-content p { margin: 0.5rem 0; line-height: 1.7; color: rgba(255,255,255,0.7); }
+        .analysis-content ul, .analysis-content ol { margin: 0.5rem 0; padding-left: 1.5rem; }
+        .analysis-content li { margin: 0.25rem 0; line-height: 1.6; color: rgba(255,255,255,0.65); }
+        .analysis-content code { background: rgba(255,255,255,0.08); padding: 0.125rem 0.375rem; border-radius: 0.25rem; font-size: 0.875em; color: #a78bfa; }
+        .analysis-content pre { background: rgba(0,0,0,0.4); color: #e0e0ff; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; margin: 0.75rem 0; border: 1px solid rgba(255,255,255,0.05); }
+        .analysis-content pre code { background: transparent; color: inherit; padding: 0; }
+        .analysis-content blockquote { border-left: 4px solid #7c3aed; padding-left: 1rem; margin: 0.75rem 0; color: rgba(255,255,255,0.5); font-style: italic; }
+        .analysis-content a { color: #a78bfa; text-decoration: underline; }
+        .analysis-content strong { color: #e0e0ff; font-weight: 600; }
+        .analysis-content hr { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 1rem 0; }
+
+        /* ===== 浮动粒子 ===== */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: rgba(139,92,246,0.3);
+            animation: float-particle linear infinite;
+        }
+        @keyframes float-particle {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(30px); opacity: 0; }
+        }
+
+        /* ===== 筛选按钮 ===== */
+        .filter-btn {
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+            background: transparent;
+            transition: all 0.2s;
+        }
+        .filter-btn.active {
+            background: rgba(139,92,246,0.2);
+            border-color: rgba(139,92,246,0.4);
+            color: rgba(255,255,255,0.9);
+        }
+        .filter-btn:hover:not(.active) {
+            border-color: rgba(255,255,255,0.25);
+            color: rgba(255,255,255,0.75);
+        }
+
+        /* ===== 滚动条美化 ===== */
+        .gallery-bg ::-webkit-scrollbar,
+        .modal-content::-webkit-scrollbar { width: 6px; }
+        .gallery-bg ::-webkit-scrollbar-track,
+        .modal-content::-webkit-scrollbar-track { background: transparent; }
+        .gallery-bg ::-webkit-scrollbar-thumb,
+        .modal-content::-webkit-scrollbar-thumb { background: rgba(139,92,246,0.3); border-radius: 3px; }
+        .gallery-bg ::-webkit-scrollbar-thumb:hover,
+        .modal-content::-webkit-scrollbar-thumb:hover { background: rgba(139,92,246,0.5); }
     </style>
 </head>
 <body class="bg-gray-50 min-h-screen">
@@ -89,15 +326,24 @@
                 </div>
                 <div class="flex items-center gap-2">
                     <input type="password" id="api-key" placeholder="DeepSeek API Key" 
-                           class="px-4 py-2 rounded-lg bg-white/20 backdrop-blur text-white placeholder-white/60 border border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50 w-64 text-sm"
-                           value="sk-309a0d7e9076475aa42709662d52b3bc">
+                           class="px-4 py-2 rounded-lg bg-white/20 backdrop-blur text-white placeholder-white/60 border border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50 w-64 text-sm">
                     <button onclick="saveApiKey()" class="px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg text-sm transition-colors">保存</button>
                 </div>
             </div>
+            <!-- Tab 导航 -->
+            <nav class="flex gap-2 mt-6">
+                <button class="tab-btn active" data-tab="planner" onclick="switchTab('planner')">
+                    <span>📝</span> 规划助手
+                </button>
+                <button class="tab-btn" data-tab="gallery" onclick="switchTab('gallery')">
+                    <span>✨</span> 展品集
+                </button>
+            </nav>
         </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-4 py-8">
+    <!-- ===== 规划助手页面 ===== -->
+    <main id="page-planner" class="max-w-6xl mx-auto px-4 py-8">
         <div class="bg-white rounded-2xl shadow-md p-6 mb-8">
             <div class="flex items-center gap-2 mb-3">
                 <span class="text-xl">📝</span>
@@ -205,11 +451,368 @@
         </div>
     </main>
 
+    <!-- ===== 展品集页面 ===== -->
+    <section id="page-gallery" class="hidden">
+        <div class="gallery-bg px-4 py-10">
+            <div class="max-w-6xl mx-auto relative z-10">
+                <!-- 展品集头部 -->
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-3">Vibe Coding 展品集</h2>
+                    <p class="text-white/50 text-sm md:text-base max-w-xl mx-auto">精选开源作品，一站直达 + AI 技术分析。点击分析按钮，让 AI 拆解作品的技术路线和可借鉴之处</p>
+                </div>
+
+                <!-- 分类筛选 -->
+                <div class="flex flex-wrap gap-2 justify-center mb-8" id="filter-bar">
+                    <button class="filter-btn active" data-filter="all" onclick="filterExhibits('all')">全部</button>
+                    <button class="filter-btn" data-filter="前端" onclick="filterExhibits('前端')">前端</button>
+                    <button class="filter-btn" data-filter="全栈" onclick="filterExhibits('全栈')">全栈</button>
+                    <button class="filter-btn" data-filter="工具" onclick="filterExhibits('工具')">工具</button>
+                    <button class="filter-btn" data-filter="AI" onclick="filterExhibits('AI')">AI</button>
+                    <button class="filter-btn" data-filter="移动端" onclick="filterExhibits('移动端')">移动端</button>
+                </div>
+
+                <!-- 展品卡片网格 -->
+                <div id="exhibits-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+
+            <!-- 浮动粒子装饰 -->
+            <div id="particles" class="pointer-events-none"></div>
+        </div>
+    </section>
+
+    <!-- ===== AI 分析弹窗 ===== -->
+    <div id="analysis-modal" class="modal-overlay" onclick="closeModalOutside(event)">
+        <div class="modal-content">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="text-2xl" id="modal-icon"></div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white" id="modal-title"></h3>
+                            <a class="github-link text-xs" id="modal-link" href="#" target="_blank"></a>
+                        </div>
+                    </div>
+                    <button onclick="closeModal()" class="p-2 rounded-lg hover:bg-white/10 transition-colors text-white/50 hover:text-white">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <div id="modal-loading" class="text-center py-12">
+                    <div class="inline-block w-10 h-10 border-4 border-purple-500/20 border-t-purple-500 rounded-full animate-spin mb-4"></div>
+                    <p class="text-white/60 text-sm">AI 正在分析作品技术路线<span class="loading-dots"></span></p>
+                </div>
+                <div id="modal-body" class="analysis-content text-sm hidden"></div>
+                <div id="modal-actions" class="hidden flex gap-2 mt-4 pt-4 border-t border-white/10">
+                    <button onclick="copyAnalysis()" class="analyze-btn">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        复制分析
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <footer class="text-center py-8 text-gray-400 text-sm">
         <p>🏪 解忧杂货铺 · 专治 Vibe Coding 各种不服 · 用 AI 规划 AI 写代码</p>
     </footer>
 
     <script>
+        // ===== 展品数据 =====
+        const EXHIBITS = [
+            {
+                id: 'bolt-diagram',
+                name: 'Bolt.diy',
+                emoji: '⚡',
+                desc: 'Any LLM as an AI Software Engineer。用任意大模型替代 Devin，实现 AI 自主写代码、调试、运行的全流程。',
+                tags: ['AI', '全栈', 'Agent'],
+                url: 'https://github.com/stacklokai/bolt.diy',
+                stars: '22k+',
+                color: '#f59e0b'
+            },
+            {
+                id: 'pocketbase',
+                name: 'PocketBase',
+                emoji: '🗃️',
+                desc: 'Go 写的开源后端即服务。单文件部署，内置 Auth、DB、Admin UI，5 分钟搞定后端。Vibe Coding 的最佳搭档。',
+                tags: ['全栈', '后端', '工具'],
+                url: 'https://github.com/pocketbase/pocketbase',
+                stars: '30k+',
+                color: '#3b82f6'
+            },
+            {
+                id: 'hoppscotch',
+                name: 'Hoppscotch',
+                emoji: '🐸',
+                desc: '开源 API 测试工具，轻量替代 Postman。支持 GraphQL、WebSocket、SSE，纯 Vue3 前端项目。',
+                tags: ['前端', '工具'],
+                url: 'https://github.com/hoppscotch/hoppscotch',
+                stars: '65k+',
+                color: '#10b981'
+            },
+            {
+                id: 'cal-com',
+                name: 'Cal.com',
+                emoji: '📅',
+                desc: '开源调度平台，Calendly 替代品。Next.js + Prisma + tRPC 全栈架构，SaaS 产品参考标杆。',
+                tags: ['全栈', 'SaaS', '前端'],
+                url: 'https://github.com/calcom/cal.com',
+                stars: '35k+',
+                color: '#8b5cf6'
+            },
+            {
+                id: 'lobe-chat',
+                name: 'LobeChat',
+                emoji: '💬',
+                desc: '开源 AI 聊天框架，支持多模型、插件系统、知识库。Next.js 全栈项目，架构设计精良。',
+                tags: ['AI', '全栈', '前端'],
+                url: 'https://github.com/lobehub/lobe-chat',
+                stars: '60k+',
+                color: '#ec4899'
+            },
+            {
+                id: 'excalidraw',
+                name: 'Excalidraw',
+                emoji: '🎨',
+                desc: '开源手绘风格白板工具。Canvas 渲染、实时协作、端到端加密，交互设计教科书。',
+                tags: ['前端', '工具'],
+                url: 'https://github.com/excalidraw/excalidraw',
+                stars: '85k+',
+                color: '#f97316'
+            },
+            {
+                id: 't3-stack',
+                name: 'create-t3-app',
+                emoji: '🧩',
+                desc: 'T3 Stack 脚手架。Next.js + tRPC + Prisma + Tailwind 最佳实践模板，全栈项目起步首选。',
+                tags: ['全栈', '工具'],
+                url: 'https://github.com/t3-oss/create-t3-app',
+                stars: '28k+',
+                color: '#06b6d4'
+            },
+            {
+                id: 'logseq',
+                name: 'Logseq',
+                emoji: '🧠',
+                desc: '开源知识管理工具，本地优先、大纲笔记、双向链接。ClojureScript 写的复杂前端项目。',
+                tags: ['前端', '工具'],
+                url: 'https://github.com/logseq/logseq',
+                stars: '33k+',
+                color: '#84cc16'
+            },
+            {
+                id: 'chatwoot',
+                name: 'Chatwoot',
+                emoji: '💝',
+                desc: '开源客户对话平台，替代 Intercom。Ruby on Rails + Vue.js，全栈 SaaS 实战参考。',
+                tags: ['全栈', 'SaaS'],
+                url: 'https://github.com/chatwoot/chatwoot',
+                stars: '22k+',
+                color: '#ef4444'
+            }
+        ];
+
+        const ANALYSIS_SYSTEM_PROMPT = `你是一位资深的 Vibe Coding 技术分析专家。用户会给你一个开源项目的名称和简介，请深入分析这个项目的技术路线。
+
+请用中文输出，格式为 Markdown，包含以下部分：
+
+## 技术栈全景
+列出项目使用的核心技术、框架、语言、关键依赖。
+
+## 架构设计亮点
+分析项目的架构模式（如单体/微前端/monorepo）、目录结构设计、数据流设计，指出哪些设计决策值得借鉴。
+
+## Vibe Coding 借鉴点
+针对想用 AI 工具（Claude Code / Cursor / Trae 等）复刻或参考此项目的人，列出：
+- 可以直接照抄的目录结构模式
+- 值得学习的设计模式
+- 推荐的渐进式开发顺序（先做什么后做什么）
+- 需要注意的技术难点
+
+## 同类参考
+推荐 2-3 个类似的开源项目，说明各自的特点和适用场景。
+
+注意：分析要具体、有深度，不要说空话。如果项目信息不够，基于你的知识给出最佳推测。`;
+
+        // ===== Tab 切换 =====
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabName);
+            });
+            document.getElementById('page-planner').classList.toggle('hidden', tabName !== 'planner');
+            document.getElementById('page-gallery').classList.toggle('hidden', tabName !== 'gallery');
+            if (tabName === 'gallery') {
+                renderExhibits();
+                createParticles();
+            }
+        }
+
+        // ===== 展品渲染 =====
+        let currentFilter = 'all';
+
+        function filterExhibits(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.filter === filter);
+            });
+            renderExhibits();
+        }
+
+        function renderExhibits() {
+            const grid = document.getElementById('exhibits-grid');
+            const filtered = currentFilter === 'all'
+                ? EXHIBITS
+                : EXHIBITS.filter(e => e.tags.includes(currentFilter));
+
+            grid.innerHTML = filtered.map(exhibit => `
+                <div class="exhibit-card p-6" data-tags='${JSON.stringify(exhibit.tags)}'>
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl" 
+                                 style="background: ${exhibit.color}15; border: 1px solid ${exhibit.color}30;">
+                                ${exhibit.emoji}
+                            </div>
+                            <div>
+                                <h3 class="text-white font-bold text-base">${exhibit.name}</h3>
+                                <span class="text-white/30 text-xs flex items-center gap-1">
+                                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                                    ${exhibit.stars}
+                                </span>
+                            </div>
+                        </div>
+                        <a href="${exhibit.url}" target="_blank" class="github-link" title="打开 GitHub">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        </a>
+                    </div>
+                    <p class="text-white/50 text-sm leading-relaxed mb-4">${exhibit.desc}</p>
+                    <div class="flex flex-wrap gap-1.5 mb-4">
+                        ${exhibit.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                    </div>
+                    <button class="analyze-btn w-full justify-center" onclick="analyzeExhibit('${exhibit.id}')" id="btn-${exhibit.id}">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                        AI 技术分析
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // ===== 粒子效果 =====
+        function createParticles() {
+            const container = document.getElementById('particles');
+            if (container.children.length > 0) return;
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = (100 + Math.random() * 20) + '%';
+                particle.style.animationDuration = (8 + Math.random() * 12) + 's';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.width = (2 + Math.random() * 4) + 'px';
+                particle.style.height = particle.style.width;
+                container.appendChild(particle);
+            }
+        }
+
+        // ===== AI 分析功能 =====
+        window._analysisCache = {};
+
+        async function analyzeExhibit(exhibitId) {
+            const exhibit = EXHIBITS.find(e => e.id === exhibitId);
+            if (!exhibit) return;
+
+            // 检查缓存
+            if (window._analysisCache[exhibitId]) {
+                showAnalysisModal(exhibit, window._analysisCache[exhibitId]);
+                return;
+            }
+
+            // 检查 API Key
+            if (!apiKey || apiKey === '') {
+                showToast('请先在顶部输入 DeepSeek API Key', 'error');
+                return;
+            }
+
+            // 禁用按钮
+            const btn = document.getElementById(`btn-${exhibitId}`);
+            btn.disabled = true;
+            btn.innerHTML = '<span class="inline-block w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span> 分析中...';
+
+            try {
+                const model = document.getElementById('model-select').value;
+                const response = await fetch('https://api.deepseek.com/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${apiKey}`
+                    },
+                    body: JSON.stringify({
+                        model: model,
+                        messages: [
+                            { role: 'system', content: ANALYSIS_SYSTEM_PROMPT },
+                            { role: 'user', content: `请分析以下开源项目：\n\n项目名称：${exhibit.name}\nGitHub 地址：${exhibit.url}\n简介：${exhibit.desc}\n标签：${exhibit.tags.join('、')}` }
+                        ],
+                        temperature: 0.7,
+                        max_tokens: 6000,
+                        stream: false
+                    })
+                });
+
+                if (!response.ok) {
+                    const errData = await response.json().catch(() => ({}));
+                    throw new Error(errData.error?.message || `API请求失败: ${response.status}`);
+                }
+
+                const data = await response.json();
+                const content = data.choices[0].message.content;
+
+                // 缓存结果
+                window._analysisCache[exhibitId] = content;
+                showAnalysisModal(exhibit, content);
+
+            } catch (error) {
+                console.error(error);
+                showToast(`分析失败: ${error.message}`, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg> AI 技术分析`;
+            }
+        }
+
+        function showAnalysisModal(exhibit, content) {
+            document.getElementById('modal-icon').textContent = exhibit.emoji;
+            document.getElementById('modal-title').textContent = exhibit.name + ' · 技术分析';
+            document.getElementById('modal-link').innerHTML = `<svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> ${exhibit.url}`;
+            document.getElementById('modal-link').href = exhibit.url;
+            document.getElementById('modal-loading').classList.add('hidden');
+            document.getElementById('modal-body').innerHTML = marked.parse(content);
+            document.getElementById('modal-body').classList.remove('hidden');
+            document.getElementById('modal-actions').classList.remove('hidden');
+            document.getElementById('analysis-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('analysis-modal').classList.remove('active');
+            document.body.style.overflow = '';
+            // 延迟重置，等待动画完成
+            setTimeout(() => {
+                document.getElementById('modal-loading').classList.remove('hidden');
+                document.getElementById('modal-body').classList.add('hidden');
+                document.getElementById('modal-actions').classList.add('hidden');
+            }, 300);
+        }
+
+        function closeModalOutside(event) {
+            if (event.target === event.currentTarget) {
+                closeModal();
+            }
+        }
+
+        function copyAnalysis() {
+            const body = document.getElementById('modal-body');
+            navigator.clipboard.writeText(body.innerText);
+            showToast('分析内容已复制', 'success');
+        }
+
+        // ===== 原有功能 =====
         const SYSTEM_PROMPT = `你是一位资深的 Vibe Coding 教练，擅长帮开发者规划如何与 AI 智能体（Claude Code、Codex、Trae、Cursor 等）高效协作开发项目。
 
 用户会给你一段原始需求描述，请你基于此输出四个部分的结构化内容，输出格式严格为 Markdown，四个部分用 "---SECTION_X---" 标记分隔（X为1-4），不要输出多余内容。
@@ -297,13 +900,12 @@
 4. 风险提示要贴合这类项目的实际痛点，不要说空话
 5. 输出格式严格遵守 ---SECTION_X--- 分隔，四个部分顺序固定`;
 
-        let apiKey = localStorage.getItem('deepseek_api_key') || 'sk-309a0d7e9076475aa42709662d52b3bc';
-        document.getElementById('api-key').value = apiKey;
+        let apiKey = localStorage.getItem('deepseek_api_key') || '';
 
         function saveApiKey() {
             apiKey = document.getElementById('api-key').value.trim();
             localStorage.setItem('deepseek_api_key', apiKey);
-            showToast('API Key 已保存 ✓', 'success');
+            showToast('API Key 已保存', 'success');
         }
 
         function showToast(message, type = 'info') {
@@ -324,6 +926,11 @@
             const userInput = document.getElementById('user-input').value.trim();
             if (!userInput) {
                 showToast('请先输入用户需求', 'error');
+                return;
+            }
+
+            if (!apiKey || apiKey === '') {
+                showToast('请先在顶部输入 DeepSeek API Key', 'error');
                 return;
             }
 
@@ -388,7 +995,7 @@
                 
                 loadingArea.classList.add('hidden');
                 resultsArea.classList.remove('hidden');
-                showToast('生成完成 🎉', 'success');
+                showToast('生成完成', 'success');
 
             } catch (error) {
                 console.error(error);
@@ -458,14 +1065,14 @@
             const content = window._sectionContents?.[num];
             if (content) {
                 navigator.clipboard.writeText(content);
-                showToast('已复制到剪贴板 ✓', 'success');
+                showToast('已复制到剪贴板', 'success');
             }
         }
 
         function copyAll() {
             if (window._allContent) {
                 navigator.clipboard.writeText(window._allContent);
-                showToast('完整报告已复制 ✓', 'success');
+                showToast('完整报告已复制', 'success');
             }
         }
 
