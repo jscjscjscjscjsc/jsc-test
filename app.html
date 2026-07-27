@@ -309,6 +309,50 @@
         .modal-content::-webkit-scrollbar-thumb { background: rgba(139,92,246,0.3); border-radius: 3px; }
         .gallery-bg ::-webkit-scrollbar-thumb:hover,
         .modal-content::-webkit-scrollbar-thumb:hover { background: rgba(139,92,246,0.5); }
+    
+        /* ===== 夜间杂货店展览改版 ===== */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap');
+        :root { --ink: #231d19; --paper: #ece2cd; --paper-light: #f7f0e2; --ochre: #b7792e; --brick: #9f4d36; --night: #26322a; }
+        body { background: #e9dfcb !important; color: var(--ink); font-family: 'Noto Sans SC', sans-serif; }
+        body::before { content: ''; position: fixed; inset: 0; z-index: -2; background: radial-gradient(ellipse at 8% 5%, rgba(255,250,226,.9), transparent 34%), radial-gradient(ellipse at 90% 26%, rgba(151,117,71,.24), transparent 33%), repeating-linear-gradient(0deg, rgba(70,49,28,.028) 0 1px, transparent 1px 5px), #e9dfcb; }
+        header.gradient-bg { position: relative; overflow: hidden; padding: 2.25rem 0 0 !important; background: linear-gradient(117deg, #26322a 0%, #48513c 55%, #8f6d42 100%) !important; box-shadow: 0 14px 35px rgba(48,37,23,.22) !important; }
+        header.gradient-bg::before { content: '解忧杂货店'; position: absolute; right: clamp(1rem, 7vw, 8rem); top: -.7rem; color: rgba(255,245,219,.08); font-family: 'Noto Serif SC', serif; font-size: clamp(3.7rem, 10vw, 9rem); font-weight: 900; white-space: nowrap; pointer-events: none; }
+        header h1, .exhibition-intro h2 { font-family: 'Noto Serif SC', serif; letter-spacing: 0 !important; }
+        header .max-w-6xl { position: relative; z-index: 1; }
+        header .text-4xl { width: 3.2rem; height: 3.2rem; display:grid; place-items:center; font-size:1.65rem; border:1px solid rgba(255,244,215,.52); border-radius:50%; background:rgba(31,39,30,.45); }
+        header h1 { font-size: clamp(1.7rem, 4vw, 2.5rem) !important; }
+        header .text-purple-100 { color: #e4d7bb !important; }
+        header input, header button, header a { border-radius: 2px !important; border-color: rgba(247,240,219,.38) !important; }
+        .tab-btn { border-radius: 2px 2px 0 0 !important; padding: .8rem 1.35rem !important; }
+        .tab-btn.active { background: var(--paper-light) !important; border-color: var(--paper-light) !important; color: var(--ink) !important; }
+        #page-planner { max-width: 1180px !important; padding-top: 2.4rem !important; }
+        .exhibition-intro { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1.5rem; align-items:end; padding:0 0 1.6rem; border-bottom:1px solid rgba(67,48,28,.3); margin-bottom:1.5rem; }
+        .exhibition-kicker { color:#8e5430; font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+        .exhibition-intro h2 { margin:.35rem 0 0; font-size:clamp(1.85rem,4vw,3.35rem); line-height:1.15; color:var(--ink); }
+        .exhibition-intro p { max-width:20rem; margin:0; font-size:.9rem; color:#665847; line-height:1.75; }
+        #page-planner > .bg-white { position:relative; overflow:hidden; padding:clamp(1.3rem,4vw,2.7rem) !important; border-radius:2px !important; background:var(--paper-light) !important; border:1px solid rgba(86,57,28,.18); box-shadow:8px 9px 0 rgba(73,50,29,.11), 0 18px 35px rgba(73,50,29,.12) !important; }
+        #page-planner > .bg-white::before { content:'烦 恼 投 递 台'; position:absolute; top:.55rem; right:1rem; color:rgba(139,91,42,.38); font:700 .68rem 'Noto Sans SC'; letter-spacing:.22em; }
+        #page-planner label { color:var(--ink) !important; font-family:'Noto Serif SC',serif; font-size:1.1rem; }
+        #user-input { min-height:10rem; background:#fffaf0 !important; border:1px solid #cdbb98 !important; border-radius:0 !important; color:var(--ink) !important; box-shadow:inset 0 0 0 3px rgba(224,209,178,.22); }
+        #user-input:focus { outline:2px solid #b7792e !important; outline-offset:2px; box-shadow:none !important; }
+        #generate-btn { border-radius:2px !important; background:#a74d34 !important; box-shadow:4px 4px 0 #6d3426 !important; }
+        #generate-btn:hover { transform:translate(2px,2px) !important; box-shadow:2px 2px 0 #6d3426 !important; }
+        #results-area .grid { display:grid !important; grid-template-columns:repeat(12,minmax(0,1fr)); gap:1.25rem !important; }
+        #card-1 { grid-column:span 7; } #card-2 { grid-column:span 5; } #card-3 { grid-column:span 5; } #card-4 { grid-column:span 7; }
+        #results-area .card-hover, #results-area > .bg-white, #loading-area .bg-white { border-radius:2px !important; background:rgba(255,250,240,.83) !important; border:1px solid rgba(73,50,29,.2); box-shadow:5px 6px 0 rgba(73,50,29,.1), 0 10px 24px rgba(73,50,29,.1) !important; }
+        #results-area .card-hover { padding:1.5rem !important; }
+        #results-area .card-hover:hover { transform:translateY(-4px) rotate(-.15deg) !important; }
+        #results-area h2 { font-family:'Noto Serif SC',serif; color:var(--ink) !important; }
+        #card-1 .w-10, #card-2 .w-10, #card-3 .w-10, #card-4 .w-10 { background:#ddd0b5 !important; border-radius:50% !important; }
+        .output-content { color:#4d4337 !important; } .output-content h1,.output-content h2,.output-content h3,.output-content strong { color:var(--ink) !important; } .output-content code { color:#8c432f !important; background:#efe2c9 !important; }
+        #output-all { background:#f1e6d2 !important; border-radius:0 !important; border:1px dashed #bea77d; }
+        #page-gallery .gallery-bg { background:linear-gradient(150deg,#1b2923,#43513e 54%,#26322a) !important; min-height:calc(100vh - 180px); }
+        #page-gallery .gallery-bg::before { background:radial-gradient(ellipse at 20% 10%,rgba(230,187,104,.14),transparent 42%),radial-gradient(ellipse at 85% 85%,rgba(188,83,47,.15),transparent 45%) !important; }
+        #page-gallery h2 { font-family:'Noto Serif SC',serif; } .filter-btn { border-radius:2px !important; } .filter-btn.active { background:#bd7137 !important; border-color:#e3bd76 !important; }
+        .exhibit-card { border-radius:2px !important; background:rgba(247,240,219,.09) !important; } .exhibit-card:hover { border-color:rgba(234,194,113,.65) !important; }
+        footer { color:#675845 !important; }
+        @media (max-width: 700px) { .exhibition-intro{grid-template-columns:1fr}.exhibition-intro p{max-width:none} #card-1,#card-2,#card-3,#card-4{grid-column:span 12} header .flex.items-center.justify-between > .flex:last-child{width:100%} header #api-key{flex:1;min-width:0} }
+
     </style>
 </head>
 <body class="bg-gray-50 min-h-screen">
@@ -321,7 +365,7 @@
                     <div class="text-4xl">🏪</div>
                     <div>
                         <h1 class="text-2xl md:text-3xl font-bold">解忧杂货铺</h1>
-                        <p class="text-purple-100 text-sm mt-1">Vibe Coding 智能规划助手 — 让 AI 写代码不迷路</p>
+                        <p class="text-purple-100 text-sm mt-1">夜间策展室 · 把模糊的念头整理成可执行的作品</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
@@ -337,10 +381,10 @@
             <!-- Tab 导航 -->
             <nav class="flex gap-2 mt-6">
                 <button class="tab-btn active" data-tab="planner" onclick="switchTab('planner')">
-                    <span>📝</span> 规划助手
+                    <span>✦</span> 策展台
                 </button>
                 <button class="tab-btn" data-tab="gallery" onclick="switchTab('gallery')">
-                    <span>✨</span> 展品集
+                    <span>◌</span> 夜间展厅
                 </button>
             </nav>
         </div>
@@ -348,10 +392,11 @@
 
     <!-- ===== 规划助手页面 ===== -->
     <main id="page-planner" class="max-w-6xl mx-auto px-4 py-8">
+        <section class="exhibition-intro"><div><div class="exhibition-kicker">Night exhibition / 01</div><h2>把烦恼放上展台，<br>让行动自己发光。</h2></div><p>每一次需求都是一件待整理的展品。投递原话，领取一份可带走的执行路线。</p></section>
         <div class="bg-white rounded-2xl shadow-md p-6 mb-8">
             <div class="flex items-center gap-2 mb-3">
                 <span class="text-xl">📝</span>
-                <label class="font-semibold text-gray-700">用户需求（原封不动粘贴）</label>
+                <label class="font-semibold text-gray-700">投递你的烦恼（保留原话）</label>
             </div>
             <textarea id="user-input" rows="5" 
                 placeholder="把用户跟你说的话原封不动贴在这里...
@@ -371,7 +416,7 @@
                 </div>
                 <button id="generate-btn" onclick="generatePlan()" 
                     class="px-8 py-3 gradient-bg text-white font-semibold rounded-xl hover:opacity-90 transition-all shadow-lg hover:shadow-xl flex items-center gap-2">
-                    <span>🚀 生成执行路线</span>
+                    <span>点亮执行路线</span>
                 </button>
             </div>
         </div>
@@ -390,7 +435,7 @@
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center gap-3">
                             <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center text-xl">🗺️</div>
-                            <h2 class="text-lg font-bold text-gray-800">Vibe Coding 执行路线</h2>
+                            <h2 class="text-lg font-bold text-gray-800">路线展签</h2>
                         </div>
                         <button onclick="copySection(1)" class="copy-btn p-2 hover:bg-gray-100 rounded-lg text-gray-500" title="复制">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
@@ -403,7 +448,7 @@
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center gap-3">
                             <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center text-xl">🧰</div>
-                            <h2 class="text-lg font-bold text-gray-800">推荐 Skill/MCP 清单</h2>
+                            <h2 class="text-lg font-bold text-gray-800">工具抽屉</h2>
                         </div>
                         <button onclick="copySection(2)" class="copy-btn p-2 hover:bg-gray-100 rounded-lg text-gray-500" title="复制">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
@@ -416,7 +461,7 @@
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center gap-3">
                             <div class="w-10 h-10 bg-orange-100 rounded-xl flex items-center justify-center text-xl">📦</div>
-                            <h2 class="text-lg font-bold text-gray-800">开源项目参考</h2>
+                            <h2 class="text-lg font-bold text-gray-800">参考档案</h2>
                         </div>
                         <button onclick="copySection(3)" class="copy-btn p-2 hover:bg-gray-100 rounded-lg text-gray-500" title="复制">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
@@ -429,7 +474,7 @@
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center gap-3">
                             <div class="w-10 h-10 bg-red-100 rounded-xl flex items-center justify-center text-xl">⚠️</div>
-                            <h2 class="text-lg font-bold text-gray-800">风险提示 & 避坑指南</h2>
+                            <h2 class="text-lg font-bold text-gray-800">避坑告示</h2>
                         </div>
                         <button onclick="copySection(4)" class="copy-btn p-2 hover:bg-gray-100 rounded-lg text-gray-500" title="复制">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
@@ -443,7 +488,7 @@
                 <div class="flex items-center justify-between mb-4">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center text-xl">📋</div>
-                        <h2 class="text-lg font-bold text-gray-800">完整报告（一键复制全部）</h2>
+                        <h2 class="text-lg font-bold text-gray-800">离开展厅前，带走完整报告</h2>
                     </div>
                     <button onclick="copyAll()" class="px-4 py-2 bg-purple-100 hover:bg-purple-200 text-purple-700 rounded-lg text-sm font-medium transition-colors flex items-center gap-2">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
